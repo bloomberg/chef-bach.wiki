@@ -36,7 +36,7 @@ bcpc-vm4 08:00:27:6D:B8:F7 10.0.100.14 - bcpc.example.com role[BCPC-Kafka-Head-Z
 - On the bootstrap node, run the `` cluster-enroll-cobbler.sh `` to add new nodes to **cobbler**
 
 ``` 
-cluster-enroll-cobbler.sh add bcpc-vm4 
+./cluster-enroll-cobbler.sh add bcpc-vm4 
 ```
 
 - Once the VM(s) are enrolled, power on the VM(s) which need to be done from the hypervisor host. For e.g.
@@ -48,7 +48,7 @@ vboxmanage startvm bcpc-vm4 --type=headless
 - When the VM(s) are up which take a bit of time since OS gets installed the first time, run cluster assign roles script from the bootstrap node to install the required components on the VMs through `` chef-client ``.
 
 ```
-cluster-assign-roles.sh Test-Laptop hadoop bcpc-vm4 
+./cluster-assign-roles.sh Test-Laptop hadoop bcpc-vm4 
 ```
 
 This will get a new VM node added to the cluster. 
