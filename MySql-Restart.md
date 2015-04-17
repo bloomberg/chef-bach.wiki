@@ -30,4 +30,7 @@ service mysql start
 ```
 ./cluster-assign-roles.sh Test-Laptop hadoop bcpc-vmY
 ```
-- User can verify that the mysql is running fine by bringing up the Graphite URL `` https://10.0.100.5:8888 ``
+- User can verify that the mysql is running fine by bringing up the Graphite URL 
+```
+https://10.0.100.5:8888 
+```
