@@ -22,6 +22,9 @@ fi
 ```
 - The assumption is that the user will be executing from the `` chef-bcpc `` directory from where the original cluster was created from and there has been no changes.
 - Execute the modified ``vbox_create.sh`` script which will create the new virtual machine(s). 
+```
+./vbox_create.sh
+```
 - We need to identify the id of `` NIC 1 `` of the newly created VM(s)
 - Using bcpc-vm4 as example, run `` vboxmanage showvminfo bcpc-vm4 | grep 'NIC 1' `` on the hypervisor host which will generate the output similar to the following
   
