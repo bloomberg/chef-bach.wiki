@@ -3,7 +3,7 @@
 ***
 
 Chef-Bach includes components to monitor server parameters like CPU, memory, network etc and parameters exposed by Java processes exposed through their JMX mbeans. The following diagram details how all the monitoring and alarming components work together in Chef-Bach.
-![](https://github.com/bijugs/images/blob/master/chef-bach-monitoring.jpg)  
+![](https://github.com/bloomberg/chef-bach/blob/pages/chef-bach-monitoring.jpg)  
 
 **Diamond** - used to collect stats on server parameters
 
