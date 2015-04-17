@@ -4,7 +4,7 @@ Following are the wiki pages on various topics.
 ---
 ##Cluster Creation##
 
-- [Instructions to create and verify a new VM cluster](https://github.com/bloomberg/chef-bach/wiki/Create-Cluster)
+- [Instructions to create and verify a new Hadoop VM cluster](https://github.com/bloomberg/chef-bach/wiki/Create-Hadoop-Cluster)
 - [Instructions to add a node to a VM cluster after the cluster was created](https://github.com/bloomberg/chef-bach/wiki/Add-node-to-cluster)
 - [Instructions to add additional nodes as part of the cluster creation process](https://github.com/bloomberg/chef-bach/wiki/Add-additional-cluster-nodes)
 
