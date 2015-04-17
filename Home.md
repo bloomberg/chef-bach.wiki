@@ -10,6 +10,7 @@ Following are the wiki pages on various topics.
 
 ##Cluster Monitoring##
 
+- [Cluster monitoring and alarming overview](https://github.com/bloomberg/chef-bach/wiki/Cluster-Monitoring-Solution)
 - [Adding a new service for monitoring](https://github.com/bloomberg/chef-bach/wiki/Cluster-Monitoring)
 
 ##Cluster Restart##
