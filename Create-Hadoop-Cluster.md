@@ -2,6 +2,7 @@
 
 - Install `` curl `` on the hypervisor host
 - Install `` virtualbox `` on the hypervisor host (get the latest from VirtualBox.ORG)
+  - Likely, this will need make, gcc too
 - Install `` vagrant `` on the hypervisor host (get the latest from VagrantUp.COM)
 - Delete the default `` DHCP server `` inbuilt in `` virtualbox ``.
 ```
