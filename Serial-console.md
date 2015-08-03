@@ -1,0 +1,9 @@
+VMs are now being built with serial console support
+https://github.com/bloomberg/chef-bach/blob/master/vbox_create.sh#L177-L178
+
+This allows for serial port access when networking has been improperly configured or otherwise failed.  
+
+This line ensures that the appropriate kernel configuration is persisted in the kernel
+https://github.com/bloomberg/chef-bach/blob/master/enroll_cobbler.sh#L41
+
+it also allows users to monitor builds via serial console no longer requiring to run vbox in graphical mode
