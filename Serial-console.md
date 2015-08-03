@@ -1,5 +1,5 @@
 VMs are now being built with serial console support, this vboxmanage command will map the virtual serial port to a socket
-(( https://github.com/bloomberg/chef-bach/blob/master/vbox_create.sh#L177-L178 ))
+https://github.com/bloomberg/chef-bach/blob/master/vbox_create.sh#L177-L178
 
 This allows for serial port access when networking has been improperly configured or otherwise failed.  
 
