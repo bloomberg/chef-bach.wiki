@@ -10,16 +10,16 @@ it also allows users to monitor builds via serial console no longer requiring to
 
 ##Connecting
 it is possible to use minicom or socat in order to connect to the device's serial port
-    -------------------------------------------------------------------------
-    | A -    Serial Device      : unix#/tmp/serial-bcpc-vm3-ttyS0           |
-    | B - Lockfile Location     : /var/lock                                 |
-    | C -   Callin Program      :                                           |
-    | D -  Callout Program      :                                           |
-    | E -    Bps/Par/Bits       : 9600 8N1                                  |
-    | F - Hardware Flow Control : No                                        |
-    | G - Software Flow Control : No                                        |
-    |                                                                       |
-    |    Change which setting?                                              |
-    -------------------------------------------------------------------------
+-------------------------------------------------------------------------
+| A -    Serial Device      : unix#/tmp/serial-bcpc-vm3-ttyS0           |
+| B - Lockfile Location     : /var/lock                                 |
+| C -   Callin Program      :                                           |
+| D -  Callout Program      :                                           |
+| E -    Bps/Par/Bits       : 9600 8N1                                  |
+| F - Hardware Flow Control : No                                        |
+| G - Software Flow Control : No                                        |
+|                                                                       |
+|    Change which setting?                                              |
+-------------------------------------------------------------------------
 
 
