@@ -9,7 +9,7 @@ https://github.com/bloomberg/chef-bach/blob/master/enroll_cobbler.sh#L41
 it also allows users to monitor builds via serial console no longer requiring to run vbox in graphical mode.  
 
 ##Connecting
-it is possible to use minicom or socat in order to connect to the device's serial port
+it is possible to use minicom or socat in order to connect to the device's serial port, in the following example we are connecting to ttyS0 on bcpc-vm3.  Be default all serial port speed is set to 9600 by default
 
     -------------------------------------------------------------------------
     | A -    Serial Device      : unix#/tmp/serial-bcpc-vm3-ttyS0           |
