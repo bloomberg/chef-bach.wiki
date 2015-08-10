@@ -16,7 +16,7 @@ vboxmanage remove ...
 - cd to `` chef-bcpc `` directory on the hypervisor host
 - Run the auto installation script under the test directory
   `` ./tests/automated_install.sh ``
-- This will download all the required software, creates the four node cluster and installs all the HDP hadoop components. As you can imaging this takes sometime. Depending on the size of the hypervisor host, network bandwidth etc it can take 2 to 3 hrs to complete.
+- This will download all the required software, creates the four node cluster and installs all the HDP hadoop components. As you can imagine this takes some time. Depending on the size of the hypervisor host, network bandwidth etc it can take 2 to 3 hrs to complete.
 - Once the automated_install.sh is complete logon to the bootstrap node. You need to be in the chef-bcpc directory on the hypervisor
   `` vagrant ssh ``
 - Once logged onto the bootstrap node, cd to `` chef-bcpc `` directory
