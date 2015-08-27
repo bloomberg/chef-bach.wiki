@@ -68,8 +68,11 @@ sudo knife data bag show configs Test-Laptop
 - Create a new user in all the three hadoop nodes using ``adduser`` command
 - Login to the bcpc-vm2 (10.0.100.12) node and switch to the new user created in the previous step.
 - Run ``hadoop jar /usr/lib/hadoop-mapreduce/hadoop-mapreduce-examples-2.2.0.2.0.11.0-1.jar pi 1 100``
+
 You may need to make sure that the requested container size is within the yarn minimum container size (see yar-site.xml)
-hadoop jar /usr/hdp/2.2.0.0-2041/hadoop-mapreduce/hadoop-mapreduce-examples.jar pi -Dmapreduce.map.memory.mb=256 -Dmapreduce.reduce.memory.mb=512 -Dmapreduce.reduce.java.opts="-Xmx410m" -Dmapreduce.map.java.opts="-Xmx205m" -Dyarn.app.mapreduce.am.resource.mb=256 1 10
+
+```hadoop jar /usr/hdp/2.2.0.0-2041/hadoop-mapreduce/hadoop-mapreduce-examples.jar pi -Dmapreduce.map.memory.mb=256 -Dmapreduce.reduce.memory.mb=512 -Dmapreduce.reduce.java.opts="-Xmx410m" -Dmapreduce.map.java.opts="-Xmx205m" -Dyarn.app.mapreduce.am.resource.mb=256 1 10```
+
 - If the previous step completes successfully it verifies **YARN** and **MapReduce** components
 - If you plan to use **Hive**, being on bcpc-vm2 hadoop node bring up 
 - Hive shell by running `` hive ``
