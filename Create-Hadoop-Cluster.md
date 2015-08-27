@@ -67,7 +67,7 @@ sudo knife data bag show configs Test-Laptop
 - As HDFS user, run `` hdfs dfs -chmod 777 /user ``. **Note** that since this is a test cluster we are doing it. Do not perform this step in other secured environment
 - Create a new user in all the three hadoop nodes using ``adduser`` command
 - Login to the bcpc-vm2 (10.0.100.12) node and switch to the new user created in the previous step.
-- Run ``hadoop jar /usr/lib/hadoop-mapreduce/hadoop-mapreduce-examples-2.2.0.2.0.11.0-1.jar pi 1 100``
+- Run ``hadoop jar /usr/hdp/2.2.0.0-2041/hadoop-mapreduce/hadoop-mapreduce-examples.jar pi 1 100``
 
 You may need to make sure that the requested container size is within the yarn minimum container size (see yar-site.xml)
 
