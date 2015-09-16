@@ -6,8 +6,15 @@
 - Install `` vagrant `` on the hypervisor host (get the latest from VagrantUp.COM)
 - Delete the default `` DHCP server `` inbuilt in `` virtualbox ``.
 ```
-vboxmanage list dhcpservers
-vboxmanage remove ...
+$ vboxmanage list dhcpservers
+NetworkName:    HostInterfaceNetworking-vboxnet0
+IP:             192.168.56.100
+NetworkMask:    255.255.255.0
+lowerIPAddress: 192.168.56.101
+upperIPAddress: 192.168.56.254
+Enabled:        Yes
+
+$ vboxmanage dhcpserver remove --netname HostInterfaceNetworking-vboxnet0
 ```
 - Run `` sudo pkill -f VBox `` on the hypervisor host
 - Clone chef-bach repository onto the hypervisor host
