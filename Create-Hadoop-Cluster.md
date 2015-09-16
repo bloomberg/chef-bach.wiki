@@ -1,6 +1,6 @@
 [Chef-bach](https://github.com/bloomberg/chef-bach) can be used to create a hadoop test cluster using virtual machines on an hypervisor host with enough resources. The resulting cluster will be a 4 node cluster with one of the nodes acting as the bootstrap node which will host a chef server.The other three nodes will be hadoop nodes. 2 out of 3 nodes will be master nodes and one node will be the worker node. The following are the steps to go about creating the test cluster. This has been tested on hypervisor hosts running Mac OS and Ubuntu.
 
-- Install `` curl `` and ``cobbler`` on the hypervisor host
+- Install `` curl `` on the hypervisor host
 - Install `` virtualbox `` on the hypervisor host (get the latest from VirtualBox.ORG)
   - Likely, this will need make, gcc too
 - Install `` vagrant `` on the hypervisor host (get the latest from VagrantUp.COM)
