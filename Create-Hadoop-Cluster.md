@@ -21,6 +21,11 @@ $ vboxmanage dhcpserver remove --netname HostInterfaceNetworking-vboxnet0
   `` git clone https://github.com/bloomberg/chef-bach.git ``
 - rename `` chef-bach `` to `` chef-bcpc `` directory on the hypervisor host
 - cd to `` chef-bcpc `` directory on the hypervisor host
+- If the test cluster is created on a hypervisor host located behind a firewall appropriate proxy and DNS servers need to be set in `` tests/automated_install.sh `` script
+```
+PROXY=proxy.example.com:80
+DNS_SERVERS='"8.8.8.8", "8.8.4.4"'
+```
 - Run the auto installation script under the test directory
   `` ./tests/automated_install.sh ``
 - This will download all the required software, creates the four node cluster and installs all the HDP hadoop components. As you can imagine this takes some time. Depending on the size of the hypervisor host, network bandwidth etc it can take 2 to 3 hrs to complete.
@@ -91,9 +96,3 @@ hadoop jar /usr/hdp/2.2.0.0-2041/hadoop-mapreduce/hadoop-mapreduce-examples.jar 
 - Describe the newly created table. ``describe t1 ``
 - Drop the newly created table. `` drop table t1 ``
 - If these steps are successful, it verifies the `` Hive `` component
-
-If the test cluster is created on a hypervisor host located behind a firewall appropriate proxy and DNS servers need to be set in `` automated_install.sh `` script
-```
-PROXY=proxy.example.com:80
-DNS_SERVERS='"8.8.8.8", "8.8.4.4"'
-```
