@@ -1,5 +1,5 @@
 - Make sure the environment file ``environments/Test-Laptop.json`` has ``[:bcpc][:hadoop][:kerberos][:enable]`` flag set to **false**.
-- Create a non Kerberized cluster and verify all the relevant components are working/
+- Create a [non Kerberized cluster](https://github.com/bloomberg/chef-bach/wiki/Create-Hadoop-Cluster) and verify all the relevant components are working.
 - Add the following recipes to the runlist of BCPC-Bootstrap role in ``roles/BCPC-Bootstrap.json``
 ```
     "recipe[bach_krb5::krb5_server]",
@@ -57,4 +57,19 @@
 - If the user is not added to Kerberos KDC or if the ``kinit`` is not successful for any reason, error similar to the following will be thrown.
 ```
     Caused by: GSSException: No valid credentials provided (Mechanism level: Failed to find any Kerberos tgt)
+```
+- In the case of HBase, users need to have authorization to perform DDL/DML or admin tasks against HBase objects once the cluster is kerberized. By default only the ``hbase`` used in the VM cluster will be able to perform these tasks. To provide access to perform these tasks on HBase one can do the following assuming the user id which requires all the access is ``ubuntu``.
+```
+    $ sudo -u hbase hbase shell
+    hbase(main):001:0> grant 'ubuntu', 'RWCA'
+     ..skipping standard messages..
+     0 row(s) in 0.9490 seconds 
+```
+- Another option is to add the user-id or the user group which requires the access to the property ``hbase.superuser`` in hbase-site.xml.
+```
+  <property>
+    <name>hbase.superuser</name>
+    <value>hbase,@ubuntu</value>
+    <description>List of users or groups, who are allowed full privileges, regardless of stored ACLs, across the cluster. Only used when HBase security is enabled.</description>
+  </property>
 ```
