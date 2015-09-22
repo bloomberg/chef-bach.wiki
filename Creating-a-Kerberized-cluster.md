@@ -54,7 +54,7 @@
     drwxr-xr-x   - hdfs   supergroup          0 2015-09-21 20:40 /user
     drwxr-xr-x   - hdfs   supergroup          0 2015-09-21 20:03 /var
 ```
-- If the user is not added to Kerberos or if the ``kinit`` is not successful for any reason, error similar to the following will be thrown.
+- If the user is not added to Kerberos KDC or if the ``kinit`` is not successful for any reason, error similar to the following will be thrown.
 ```
     Caused by: GSSException: No valid credentials provided (Mechanism level: Failed to find any Kerberos tgt)
 ```
