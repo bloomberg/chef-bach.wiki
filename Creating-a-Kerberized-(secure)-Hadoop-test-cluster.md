@@ -1,0 +1,60 @@
+- Make sure the environment file ``environments/Test-Laptop.json`` has ``[:bcpc][:hadoop][:kerberos][:enable]`` flag set to **false**.
+- Create a non Kerberized cluster and verify all the relevant components are working/
+- Add the following recipes to the runlist of BCPC-Bootstrap role in ``roles/BCPC-Bootstrap.json``
+```
+    "recipe[bach_krb5::krb5_server]",
+    "recipe[bach_krb5::keytabs]"
+```
+- Chef the bootstrap node twice by running the following ``chef-client`` command.
+```
+    sudo chef-client -c .chef/knife.rb
+```
+- Add the following recipes to BCPC-Hadoop-Worker & BCPC-Hadoop-Head roles
+```
+   "recipe[bach_krb5::krb5_client]",
+   "recipe[bcpc-hadoop::configs]",
+```
+- Update role definitions on chef server
+```
+    sudo knife role from file roles/BCPC-Hadoop-Worker.json
+    sudo knife role from file roles/BCPC-Hadoop-Head.json
+```
+- Update ``enviroment/Test-Laptop.json`` to set ``[:bcpc][:hadoop][:kerberos][:enable]`` to **true**.
+- Update the environment definition on chef server
+```
+    sudo knife environment from file enviroment/Test-Laptop.json
+```
+- Chef all the nodes by executing ``cluster-assign-roles.sh``. ``NameNode`` requires two runs of chef-client.
+- Add Kerberos ``principals`` by using ``kadmin.local`` on bootstrap node
+```
+    root@bcpc-bootstrap:/home/vagrant/chef-bcpc# kadmin.local
+    Authenticating as principal root/admin@BCPC.EXAMPLE.COM with password.
+    kadmin.local:  add_principal ubuntu
+    WARNING: no policy specified for ubuntu@BCPC.EXAMPLE.COM; defaulting to no policy
+    Enter password for principal "ubuntu@BCPC.EXAMPLE.COM":
+    Re-enter password for principal "ubuntu@BCPC.EXAMPLE.COM":
+    Principal "ubuntu@BCPC.EXAMPLE.COM" created.
+    kadmin.local:
+```
+- Log into one of the hadoop cluster nodes and perform ``kinit`` for the principal just added and the password used to add the principal
+```
+    ubuntu@bcpc-vm1:~$ kinit
+    Password for ubuntu@BCPC.EXAMPLE.COM:
+```
+- Verify that you are able to perform operations on hadoop cluster
+```
+    ubuntu@bcpc-vm1:~$ hdfs dfs -ls /
+    Found 8 items
+    drwxrwxrwt   - yarn   supergroup          0 2015-09-21 20:02 /app-logs
+    drwxr-xr-x   - hdfs   supergroup          0 2015-09-21 20:55 /apps
+    drwxr-xr-x   - hbase  hadoop              0 2015-09-22 10:52 /hbase
+    drwxr-xr-x   - hdfs   hadoop              0 2015-09-21 20:56 /hdp
+    drwxr-xr-x   - mapred hdfs                0 2015-09-21 20:31 /mr-history
+    drwxrwxrwt   - hdfs   supergroup          0 2015-09-22 10:52 /tmp
+    drwxr-xr-x   - hdfs   supergroup          0 2015-09-21 20:40 /user
+    drwxr-xr-x   - hdfs   supergroup          0 2015-09-21 20:03 /var
+```
+- If the user is not added to Kerberos or if the ``kinit`` is not successful for any reason, error similar to the following will be thrown.
+```
+    Caused by: GSSException: No valid credentials provided (Mechanism level: Failed to find any Kerberos tgt)
+```
