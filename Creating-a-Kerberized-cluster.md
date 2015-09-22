@@ -1,5 +1,4 @@
-- Make sure the environment file ``environments/Test-Laptop.json`` has ``[:bcpc][:hadoop][:kerberos][:enable]`` flag set to **false**.
-- Create a [non Kerberized cluster](https://github.com/bloomberg/chef-bach/wiki/Create-Hadoop-Cluster) and verify all the relevant components are working.
+- Create a [non Kerberized cluster](https://github.com/bloomberg/chef-bach/wiki/Create-Hadoop-Cluster) and verify all the relevant components are working. Make sure the environment file ``environments/Test-Laptop.json`` has ``[:bcpc][:hadoop][:kerberos][:enable]`` flag set to **false**.
 - Add the following recipes to the runlist of BCPC-Bootstrap role in ``roles/BCPC-Bootstrap.json``
 ```
     "recipe[bach_krb5::krb5_server]",
