@@ -35,7 +35,7 @@
     Principal "ubuntu@BCPC.EXAMPLE.COM" created.
     kadmin.local:
 ```
-- Log into one of the hadoop cluster nodes and perform ``kinit`` for the principal just added and the password used to add the principal
+- Log into one of the hadoop cluster nodes and perform ``kinit`` for the principal added in the previous step and use the password used while adding the principal
 ```
     ubuntu@bcpc-vm1:~$ kinit
     Password for ubuntu@BCPC.EXAMPLE.COM:
@@ -53,11 +53,11 @@
     drwxr-xr-x   - hdfs   supergroup          0 2015-09-21 20:40 /user
     drwxr-xr-x   - hdfs   supergroup          0 2015-09-21 20:03 /var
 ```
-- If the user is not added to Kerberos KDC or if the ``kinit`` is not successful for any reason, error similar to the following will be thrown.
+- If the user is not added to Kerberos KDC or if the ``kinit`` is not successful for any reason, error similar to the following will be thrown when you try to perform any actions on ``hadoop`` services.
 ```
     Caused by: GSSException: No valid credentials provided (Mechanism level: Failed to find any Kerberos tgt)
 ```
-- In the case of HBase, users need to have authorization to perform DDL/DML or admin tasks against HBase objects once the cluster is kerberized. By default only the ``hbase`` used in the VM cluster will be able to perform these tasks. To provide access to perform these tasks on HBase one can do the following assuming the user id which requires all the access is ``ubuntu``.
+- In the case of HBase, users need to have authorization to perform DDL/DML or admin tasks against HBase objects once the cluster is kerberized. By default only the ``hbase`` uses in the VM cluster will be able to perform these tasks. To provide access to perform these tasks to another user, one can do the following assuming the user id which requires all the access is ``ubuntu``.
 ```
     $ sudo -u hbase hbase shell
     hbase(main):001:0> grant 'ubuntu', 'RWCA'
