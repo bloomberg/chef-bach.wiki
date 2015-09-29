@@ -18,7 +18,7 @@
     sudo knife role from file roles/BCPC-Hadoop-Worker.json
     sudo knife role from file roles/BCPC-Hadoop-Head.json
 ```
-- Update ``enviroment/Test-Laptop.json`` to set ``[:bcpc][:hadoop][:kerberos][:enable]`` to **true**.
+- Update ``cookbooks/bcpc-hadoop/attributes/kerberos.rb`` to set ``[:bcpc][:hadoop][:kerberos][:enable]`` to **true**.
 - Update the environment definition on chef server
 ```
     sudo knife environment from file enviroment/Test-Laptop.json
