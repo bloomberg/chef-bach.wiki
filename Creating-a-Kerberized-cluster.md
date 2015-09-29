@@ -4,11 +4,13 @@
     "recipe[bach_krb5::krb5_server]",
     "recipe[bach_krb5::keytabs]"
 ```
+
 - Update role definitions on chef server
+
 ```
     sudo knife role from file roles/BCPC-Bootstrap.json
 ```
-```
+
 - Chef the bootstrap node twice by running the following ``chef-client`` command.
 ```
     sudo chef-client -c .chef/knife.rb
