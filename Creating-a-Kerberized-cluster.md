@@ -3,6 +3,7 @@
 ```
     "recipe[bach_krb5::krb5_server]",
     "recipe[bach_krb5::keytabs]"
+```
 - Update role definitions on chef server
 ```
     sudo knife role from file roles/BCPC-Bootstrap.json
