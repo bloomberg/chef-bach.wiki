@@ -24,5 +24,9 @@ it is possible to use minicom or socat in order to connect to the device's seria
     -------------------------------------------------------------------------
 
 ## Drawbacks
-Unfortunately after the install process starts copying packages and proceeding with the installation, the progress is no longer displayed on screen
+Unfortunately after the install process starts copying packages and proceeding with the installation, the progress is no longer displayed on screen.  If you need to see that screen disable serial output by commention out these lines in **vbox_create.sh**
+````bash
+$VBM modifyvm $vm --uart1 0x3F8 4
+$VBM modifyvm $vm --uartmode1 server /tmp/serial-${vm}-ttyS0
+````
 
