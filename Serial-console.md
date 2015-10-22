@@ -23,4 +23,6 @@ it is possible to use minicom or socat in order to connect to the device's seria
     |    Change which setting?                                              |
     -------------------------------------------------------------------------
 
+## Drawbacks
+Unfortunately after the install process starts copying packages and proceeding with the installation, the progress is no longer displayed on screen
 
