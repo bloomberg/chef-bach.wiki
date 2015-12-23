@@ -8,25 +8,14 @@ The node on which you start the mysql service first should be the one on which m
 sudo find /var/lib/mysql -type f -a -name 'ib*' -printf '%T+ %p\n' | sort -r | head -1
 ```
 - Logon to the node on which mysql was stopped last.
-- As `` root `` user edit `` /etc/mysql/conf.d/wsrep.cnf ``
-- Search for `` wsrep_urls ``
-```
-wsrep_urls="gcomm://10.0.100.11:4567,gcomm://10.0.100.12:4567,"
-```
-- Change `` wsrep_urls `` to
-```
-wsrep_urls="gcomm://"
-```
-- As `` root ``, start the mysql service on the node
-```
-service mysql start 
-```
+- Run `sudo service mysql bootstrap-pxc` to start mysql in bootstrap mode
 - Logon to `` bcpc-bootstrap `` node and change to `` chef-bcpc `` directory
-- Run `` cluster-assign-roles.sh `` on the second head node where mysql service is not started manually
+- Run `` cluster-assign-roles.sh `` on the other head nodes where mysql service is not started manually
 ```
 ./cluster-assign-roles.sh Test-Laptop hadoop bcpc-vmX
 ```
-- Once the chef client is run successfully on the first head node , repeat the same on the second head node
+- Once the chef client is run successfully on the other head nodes, go back to the head node where mysql has been started in bootstrap node and stop it by running `sudo service mysql stop`.
+- From the bootsrap host, re-chef the head node where mysql has been manually stopped:
 ```
 ./cluster-assign-roles.sh Test-Laptop hadoop bcpc-vmY
 ```
