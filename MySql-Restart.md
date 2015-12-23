@@ -19,7 +19,11 @@ sudo find /var/lib/mysql -type f -a -name 'ib*' -printf '%T+ %p\n' | sort -r | h
 ```
 ./cluster-assign-roles.sh Test-Laptop hadoop bcpc-vmY
 ```
-- User can verify that the mysql is running fine by bringing up the Graphite URL 
-```
-https://10.0.100.5:8888 
-```
+- User can verify that the mysql is running fine:
+  - Across the cluster by bringing up the Graphite URL `https://10.0.100.5:8888`. Look under: `servers`->_hostname_->`haproxy`->`mysql-galera`
+  - On each machine via `curl -I http://$(hostname):3307`. One should get back:
+   ```
+   HTTP/1.1 200 OK
+   Content-Type: text/plain
+   Connection: close
+   Content-Length: 40```
