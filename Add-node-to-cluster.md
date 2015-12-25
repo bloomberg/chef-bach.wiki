@@ -55,4 +55,9 @@ vboxmanage startvm bcpc-vm4 --type=headless
 ```
 If kerberos authentication is enabled you will need to chef the bootstrap node first in order to generate keytabs for the newly created node.
 
+Also if the new node is worker node run 
+````bash
+yarn rmadmin -refreshServiceAcl
+````
+
 This will get a new VM node added to the cluster. 
