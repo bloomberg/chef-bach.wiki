@@ -53,5 +53,6 @@ vboxmanage startvm bcpc-vm4 --type=headless
 ```
 ./cluster-assign-roles.sh Test-Laptop hadoop bcpc-vm4 
 ```
+If kerberos authentication is enabled you will need to chef the bootstrap node first in order to generate keytabs for the newly created node.
 
 This will get a new VM node added to the cluster. 
