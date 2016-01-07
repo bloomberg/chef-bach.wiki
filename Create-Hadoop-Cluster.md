@@ -79,6 +79,7 @@ sudo knife data bag show configs Test-Laptop
 - Run `` list `` and it should display an empty list
 - Run `` exit ``
 - If all these steps are complete, the **HBase** component is verified along with ZooKeeper
+
 **Map/Reduce**
 - As HDFS user, run `` hdfs dfs -chmod 777 /user ``. **Note** that since this is a test cluster we are doing it. Do not perform this step in other secured environment
 - Create a new user in all the three hadoop nodes using ``adduser`` command
