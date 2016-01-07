@@ -90,6 +90,8 @@ hadoop jar /usr/hdp/2.2.0.0-2041/hadoop-mapreduce/hadoop-mapreduce-examples.jar 
 ```
 
 - If the previous step completes successfully it verifies **YARN** and **MapReduce** components
+
+**Hive**
 - If you plan to use **Hive**, being on bcpc-vm2 hadoop node bring up 
 - Hive shell by running `` hive ``
 - Create a table. ``create table t1 (id int, data string);``
@@ -104,3 +106,7 @@ insert into t1 values(3, "ccc333");
 - Trigger a Map/Reduce job ``select count(*) from t1;``
 - Drop the newly created table. `` drop table t1; ``
 - If these steps are successful, it verifies the `` Hive `` component
+You may have noticed that in some queries such as where aggregations are used hive will use Map/Reduce, just as in previous Map/Reduce example, hive's Map/Reduce job may also stall.  You can also give hive hints as to how much memory to request by passing command line options
+```
+hive -hiveconf mapreduce.map.memory.mb=256 -hiveconf mapreduce.reduce.memory.mb=512 -hiveconf mapreduce.reduce.java.opts="-Xmx410m" -hiveconf mapreduce.map.java.opts="-Xmx205m" -hiveconf yarn.app.mapreduce.am.resource.mb=256
+````
