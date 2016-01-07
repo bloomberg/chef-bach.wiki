@@ -66,7 +66,9 @@ sudo knife data bag show configs Test-Laptop
 - Run `` hdfs dfs -cat /passwd ``
 - Run `` hdfs dfs -rm /passwd ``
 - If all these are successful the **hdfs** component is verified
+
 **HBase**
+
 - Run `` hbase shell ``
 - Under the hbase shell, run `` create 't1','cf1' ``
 - Run `` list `` which should display the newly created table as a list
@@ -88,10 +90,10 @@ You may need to make sure that the requested container size is within the yarn m
 ```
 hadoop jar /usr/hdp/2.2.0.0-2041/hadoop-mapreduce/hadoop-mapreduce-examples.jar pi -Dmapreduce.map.memory.mb=256 -Dmapreduce.reduce.memory.mb=512 -Dmapreduce.reduce.java.opts="-Xmx410m" -Dmapreduce.map.java.opts="-Xmx205m" -Dyarn.app.mapreduce.am.resource.mb=256 1 10
 ```
-
 - If the previous step completes successfully it verifies **YARN** and **MapReduce** components
 
 **Hive**
+
 - If you plan to use **Hive**, being on bcpc-vm2 hadoop node bring up 
 - Hive shell by running `` hive ``
 - Create a table. ``create table t1 (id int, data string);``
