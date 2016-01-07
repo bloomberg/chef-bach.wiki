@@ -101,5 +101,6 @@ insert into t1 values(3, "ccc333");
 ````
 - Retrieve data ``select * from t1;``
 - Describe the newly created table. ``describe t1; ``
+- Trigger a Map/Reduce job ``select count(*) from t1;``
 - Drop the newly created table. `` drop table t1; ``
 - If these steps are successful, it verifies the `` Hive `` component
