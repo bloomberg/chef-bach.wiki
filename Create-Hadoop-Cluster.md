@@ -92,8 +92,13 @@ hadoop jar /usr/hdp/2.2.0.0-2041/hadoop-mapreduce/hadoop-mapreduce-examples.jar 
 - If the previous step completes successfully it verifies **YARN** and **MapReduce** components
 - If you plan to use **Hive**, being on bcpc-vm2 hadoop node bring up 
 - Hive shell by running `` hive ``
-- Create a table. ``create table t1 (id int, data string);;``
+- Create a table. ``create table t1 (id int, data string);``
+- Populate data
+``
+insert into table sasl_test_data values(1, "aaa111");
+insert into table sasl_test_data values(2, "bbb222");
+insert into table sasl_test_data values(3, "ccc333");
+``
 - Describe the newly created table. ``describe t1; ``
-
 - Drop the newly created table. `` drop table t1; ``
 - If these steps are successful, it verifies the `` Hive `` component
