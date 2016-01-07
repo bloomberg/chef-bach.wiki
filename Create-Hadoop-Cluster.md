@@ -59,6 +59,7 @@ sudo knife data bag show configs Test-Laptop
 
 **Verifying the hadoop test cluster**
 
+**HDFS**
 - Log on to `` bcpc-vm3 ``. You can do `` ssh ubuntu@10.0.100.13 `` from the hypervisor or from the bootstrap node `` chef-bcpc `` directory issue
   `` ./nodessh.sh Test-Laptop 10.0.100.13 - ``
 - Switch to `` hdfs `` user
