@@ -66,6 +66,7 @@ sudo knife data bag show configs Test-Laptop
 - Run `` hdfs dfs -cat /passwd ``
 - Run `` hdfs dfs -rm /passwd ``
 - If all these are successful the **hdfs** component is verified
+**HBase**
 - Run `` hbase shell ``
 - Under the hbase shell, run `` create 't1','cf1' ``
 - Run `` list `` which should display the newly created table as a list
@@ -76,6 +77,7 @@ sudo knife data bag show configs Test-Laptop
 - Run `` list `` and it should display an empty list
 - Run `` exit ``
 - If all these steps are complete, the **HBase** component is verified along with ZooKeeper
+**Map/Reduce**
 - As HDFS user, run `` hdfs dfs -chmod 777 /user ``. **Note** that since this is a test cluster we are doing it. Do not perform this step in other secured environment
 - Create a new user in all the three hadoop nodes using ``adduser`` command
 - Login to the bcpc-vm2 (10.0.100.12) node and switch to the new user created in the previous step.
@@ -84,9 +86,7 @@ sudo knife data bag show configs Test-Laptop
 You may need to make sure that the requested container size is within the yarn minimum container size (see yar-site.xml)
 
 ```
-
 hadoop jar /usr/hdp/2.2.0.0-2041/hadoop-mapreduce/hadoop-mapreduce-examples.jar pi -Dmapreduce.map.memory.mb=256 -Dmapreduce.reduce.memory.mb=512 -Dmapreduce.reduce.java.opts="-Xmx410m" -Dmapreduce.map.java.opts="-Xmx205m" -Dyarn.app.mapreduce.am.resource.mb=256 1 10
-
 ```
 
 - If the previous step completes successfully it verifies **YARN** and **MapReduce** components
