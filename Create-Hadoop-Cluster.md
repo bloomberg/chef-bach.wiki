@@ -101,9 +101,9 @@ hadoop jar /usr/hdp/2.2.0.0-2041/hadoop-mapreduce/hadoop-mapreduce-examples.jar 
 - Create a table. ``create table t1 (id int, data string);``
 - Populate data
 ````text
-insert into t1 values(1, "aaa111");
-insert into t1 values(2, "bbb222");
-insert into t1 values(3, "ccc333");
+insert into table t1 values(1, "aaa111");
+insert into table t1 values(2, "bbb222");
+insert into table t1 values(3, "ccc333");
 ````
 - Retrieve data ``select * from t1;``
 - Describe the newly created table. ``describe t1; ``
