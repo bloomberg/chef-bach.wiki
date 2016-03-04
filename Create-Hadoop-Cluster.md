@@ -15,6 +15,8 @@ upperIPAddress: 192.168.56.254
 Enabled:        Yes
 
 $ vboxmanage dhcpserver remove --netname HostInterfaceNetworking-vboxnet0
+
+Note: Run the above two commands with sudo too in case the current user does not have access to view/edit the dhcpservers
 ```
 - Run `` sudo pkill -f VBox `` on the hypervisor host
 - Clone chef-bach repository onto the hypervisor host
