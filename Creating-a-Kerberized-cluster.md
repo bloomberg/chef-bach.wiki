@@ -15,11 +15,8 @@
 ```
     sudo chef-client -c .chef/knife.rb
 ```
-- Add the following recipes to BCPC-Hadoop-Worker & BCPC-Hadoop-Head roles insert ```text "recipe[bach_krb5::krb5_client]",``` before ```text "recipe[bcpc-hadoop::configs]",````
-```
-   "recipe[bach_krb5::krb5_client]",
-   "recipe[bcpc-hadoop::configs]",
-```
+- Add the following recipes to BCPC-Hadoop-Worker & BCPC-Hadoop-Head roles insert ``` "recipe[bach_krb5::krb5_client]",``` before ```"recipe[bcpc-hadoop::configs]",````
+
 - Update role definitions on chef server
 ```
     sudo knife role from file roles/BCPC-Hadoop-Worker.json
