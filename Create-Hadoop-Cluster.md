@@ -57,16 +57,19 @@ vagrant ssh
 cd chef-bcpc
 sudo knife data bag show configs Test-Laptop 
 ```
-  This will list the user-id and password of all the components. Node that the cobbler-root-password: is the password to logon to the 3 hadoop nodes as the user "ubuntu" which is part of sudoers list.
+  This will list the user-id and password of all the components that are unencrypted.
+``` sudo knife vault show os cobbler "root-password" --mode client ```
+  This will list the cobbler-root-password, which is stored in Chef Vault.  This is  the password to logon to the 3 hadoop nodes as the user "ubuntu" which is part of sudoers list.
 
 **Verifying the hadoop test cluster**
 
 **HDFS**
-- Log on to `` bcpc-vm3 ``. You can do `` ssh ubuntu@10.0.100.13 `` from the hypervisor or from the bootstrap node `` chef-bcpc `` directory issue
+- Log on to `` bcpc-vm3 ``. You can do `` ssh ubuntu@10.0.100.13 `` using the cobbler_root password from above from the hypervisor or from the bootstrap node `` chef-bcpc `` directory issue
   `` ./nodessh.sh Test-Laptop 10.0.100.13 - ``
+  Take note of the cobbler_root password that is printed if you used the second option to login.  This is the password you will need for sudo below.
 - Run `` sudo -u hdfs hdfs dfs -copyFromLocal /etc/passwd /passwd ``
-- Run `` sudo -u hdfs dfs -cat /passwd ``
-- Run `` sudo -u hdfs dfs -rm /passwd ``
+- Run `` sudo -u hdfs hdfs dfs -cat /passwd ``
+- Run `` sudo -u hdfs hdfs dfs -rm /passwd ``
 - If all these are successful the **hdfs** component is verified
 
 **HBase**
