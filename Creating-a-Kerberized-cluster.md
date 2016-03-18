@@ -23,8 +23,16 @@
     sudo knife role from file roles/BCPC-Hadoop-Head.json
 ```
 - Update ``cookbooks/bcpc-hadoop/attributes/kerberos.rb`` to set ``[:bcpc][:hadoop][:kerberos][:enable]`` to **true** and upload the cookbook.
-
+```
+   sudo knife cookbook upload  bcpc-hadoop
+```
 - Chef all the nodes by executing ``cluster-assign-roles.sh``. ``NameNode`` requires two runs of chef-client.
+```
+    ./cluster-assign-roles.sh Test-Laptop hadoop bcpc-vm1 
+   ./cluster-assign-roles.sh Test-Laptop hadoop bcpc-vm2 
+   ./cluster-assign-roles.sh Test-Laptop hadoop bcpc-vm3
+   ./cluster-assign-roles.sh Test-Laptop hadoop bcpc-vm1 
+```
 - Add Kerberos ``principals`` by using ``kadmin.local`` on bootstrap node
 ```
     root@bcpc-bootstrap:/home/vagrant/chef-bcpc# kadmin.local
