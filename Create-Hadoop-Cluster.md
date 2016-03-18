@@ -105,8 +105,7 @@ yarn jar /usr/hdp/2.2.0.0-2041/hadoop-mapreduce/hadoop-mapreduce-examples.jar pi
 
 **Hive**
 
-- If you plan to use **Hive**, being on bcpc-vm2 hadoop node bring up 
-- Hive shell by running `` hive ``
+- If you plan to use **Hive**, being on bcpc-vm2 hadoop node bring up Hive shell by running `` hive ``
 - Create a table. ``create table t1 (id int, data string);``
 - Populate data
 ````text
