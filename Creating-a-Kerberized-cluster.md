@@ -1,4 +1,4 @@
-- Create a [non Kerberized cluster](https://github.com/bloomberg/chef-bach/wiki/Create-Hadoop-Cluster) and verify all the relevant components are working. file ``cookbooks/bcpc-hadoop/attributes/kerberos.rb`` has ``[:bcpc][:hadoop][:kerberos][:enable]`` flag set to **false**.
+- Create a [non Kerberized cluster](https://github.com/bloomberg/chef-bach/wiki/Create-Hadoop-Cluster) and verify all the relevant components are working.  Log in to the Bootstrap node.  Confirm the file ``cookbooks/bcpc-hadoop/attributes/kerberos.rb`` has ``[:bcpc][:hadoop][:kerberos][:enable]`` flag set to **false**.  The rest of the instructions should be run from the Bootstrap node.
 - Add the following recipes to the runlist of BCPC-Bootstrap role in ``roles/BCPC-Bootstrap.json``
 ```
     "recipe[bach_krb5::krb5_server]",
