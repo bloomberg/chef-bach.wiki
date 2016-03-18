@@ -85,10 +85,10 @@ sudo knife data bag show configs Test-Laptop
 
 **Map/Reduce**
 - Assuming your username is xyz, we need to create that user on all the hadoop nodes and a home directory on HDFS
-- As HDFS user, run the following on any node:
+- Run the following on any node:
 ``` 
-hdfs dfs -mkdir /user/xyz 
-hdfs dfs -chown xyz /user/xyz
+sudo -u hdfs hdfs dfs -mkdir /user/xyz 
+sudo -u hdfs hdfs dfs -chown xyz /user/xyz
 ```
 - Create a new user in all the three hadoop nodes using ``adduser`` command
 - Login to the bcpc-vm2 (10.0.100.12) node and switch to the new user created in the previous step.
