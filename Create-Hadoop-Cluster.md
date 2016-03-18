@@ -64,10 +64,9 @@ sudo knife data bag show configs Test-Laptop
 **HDFS**
 - Log on to `` bcpc-vm3 ``. You can do `` ssh ubuntu@10.0.100.13 `` from the hypervisor or from the bootstrap node `` chef-bcpc `` directory issue
   `` ./nodessh.sh Test-Laptop 10.0.100.13 - ``
-- Switch to `` hdfs `` user
-- Run `` hdfs dfs -copyFromLocal /etc/passwd /passwd ``
-- Run `` hdfs dfs -cat /passwd ``
-- Run `` hdfs dfs -rm /passwd ``
+- Run `` sudo -u hdfs hdfs dfs -copyFromLocal /etc/passwd /passwd ``
+- Run `` sudo -u hdfs dfs -cat /passwd ``
+- Run `` sudo -u hdfs dfs -rm /passwd ``
 - If all these are successful the **hdfs** component is verified
 
 **HBase**
