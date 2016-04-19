@@ -94,7 +94,7 @@ sudo -u hdfs hdfs dfs -chown xyz /user/xyz
 ```
 - Create a new user in all the three hadoop nodes using ``adduser`` command
 - Login to the bcpc-vm2 (10.0.100.12) node and switch to the new user created in the previous step.
-- Run ``yarn jar /usr/hdp/2.2.0.0-2041/hadoop-mapreduce/hadoop-mapreduce-examples.jar pi 1 100``
+- Run ``yarn jar /usr/hdp/current/hadoop-mapreduce-client/hadoop-mapreduce-examples.jar pi 1 100``
 Note: Replace the hdp version based on your installation.
 You may need to make sure that the requested container size is within the yarn minimum container size (see yar-site.xml)
 
