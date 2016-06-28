@@ -27,3 +27,6 @@ sudo find /var/lib/mysql -type f -a -name 'ib*' -printf '%T+ %p\n' | sort -r | h
    Content-Type: text/plain
    Connection: close
    Content-Length: 40```
+
+Some documentation on various states of the quorum and how to recover:
+https://www.percona.com/blog/2014/09/01/galera-replication-how-to-recover-a-pxc-cluster/
