@@ -26,7 +26,8 @@ sudo find /var/lib/mysql -type f -a -name 'ib*' -printf '%T+ %p\n' | sort -r | h
    HTTP/1.1 200 OK
    Content-Type: text/plain
    Connection: close
-   Content-Length: 40```
+   Content-Length: 40
+```
 
 
 
