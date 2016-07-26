@@ -1,4 +1,4 @@
-This wiki page drives future direction for how we want to structure our code base and do the development. The initial idea was posted by `Clay Baenziger` under [Issue #89](https://github.com/bloomberg/chef-bach/issues/89). This document is expansion of the original idea. 
+This wiki page drives future direction for how we want to structure our code base and do the development. The initial idea was posted by `Clay Baenziger` under [Issue #89](https://github.com/bloomberg/chef-bach/issues/89). This document is expansion of the original idea with some additional desired features. 
 
 ## Background
 Chef-bach is Bloomberg's open source project to deploy and manage distributed clusters. The key component to chef-bach is CHEF which is an automation tool for infrastructure deployment and management. The current chef-bach code is available on GitHub. As of today the code deploys following distributed clusters:
