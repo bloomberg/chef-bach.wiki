@@ -119,3 +119,10 @@ The new code structure breaks entire code base into four major parts:
 ### Key Deliverable
 * Coding standards document	
 * Library cookbook
+
+### Style Guide
+* All Ruby code needs to follow the [Ruby Style Guide](https://github.com/bbatsov/ruby-style-guide)
+* To ensure compliance, make sure all code is verified by [RuboCop](https://github.com/bbatsov/rubocop)
+  * Rules that we decide to ignore should be added to a global .rubocop.yml file
+* Chef recipes must pass tests by [FoodCritic](http://www.foodcritic.io/)
+  * Rules that we decide to ignore should be added to a global .foodcritic file
