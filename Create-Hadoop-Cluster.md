@@ -123,7 +123,8 @@ You may have noticed that in some queries such as where aggregations are used hi
 hive -hiveconf mapreduce.map.memory.mb=256 -hiveconf mapreduce.reduce.memory.mb=512 -hiveconf mapreduce.reduce.java.opts="-Xmx410m" -hiveconf mapreduce.map.java.opts="-Xmx205m" -hiveconf yarn.app.mapreduce.am.resource.mb=256
 ````
 
-**Spark**
+**Verify Spark**
+
 On a worker node 
 ````
 cd /user/spark/current
