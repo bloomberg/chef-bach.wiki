@@ -122,3 +122,18 @@ You may have noticed that in some queries such as where aggregations are used hi
 ```
 hive -hiveconf mapreduce.map.memory.mb=256 -hiveconf mapreduce.reduce.memory.mb=512 -hiveconf mapreduce.reduce.java.opts="-Xmx410m" -hiveconf mapreduce.map.java.opts="-Xmx205m" -hiveconf yarn.app.mapreduce.am.resource.mb=256
 ````
+
+**Spark**
+On a worker node 
+````
+cd /user/spark/current
+./bin/spark-submit --class org.apache.spark.examples.SparkPi --master yarn-cluster --num-executors 3 --driver-memory 512m --executor-memory 512m --executor-cores 1 lib/spark-examples*.jar 10
+````
+
+Examine yarn logs and see if you will find output similar to this
+LogType:stdout
+Log Upload Time:Tue Sep 13 17:17:44 -0400 2016
+LogLength:22
+Log Contents:
+Pi is roughly 3.14482
+End of LogType:stdout
