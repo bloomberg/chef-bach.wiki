@@ -131,9 +131,11 @@ cd /user/spark/current
 ````
 
 Examine yarn logs and see if you will find output similar to this
+```
 LogType:stdout
 Log Upload Time:Tue Sep 13 17:17:44 -0400 2016
 LogLength:22
 Log Contents:
 Pi is roughly 3.14482
 End of LogType:stdout
+```
