@@ -82,7 +82,7 @@ $ sudo -u hbase hbase shell
      ..skipping standard messages..
      0 row(s) in 0.9490 seconds 
 ````
-The execute permission 'X' may be necessary if users require hbase delegation tokens
+The execute permission 'X' is necessary if users require hbase delegation tokens
 
 **Verifying the hadoop test cluster**
 
