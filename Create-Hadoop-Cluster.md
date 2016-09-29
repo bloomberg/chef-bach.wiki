@@ -74,6 +74,15 @@ Principal "ubuntu@BCPC.EXAMPLE.COM" created.
 kadmin.local:
 ````
 
+**Giving ubuntu user hbase privileges**
+For the purposes of testing, make ubuntu a superuser
+````
+$ sudo -u hbase hbase shell
+    hbase(main):001:0> grant 'ubuntu', 'RWCA'
+     ..skipping standard messages..
+     0 row(s) in 0.9490 seconds 
+````
+
 **Verifying the hadoop test cluster**
 
 **HDFS**
