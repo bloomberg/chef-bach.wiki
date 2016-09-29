@@ -62,6 +62,7 @@ sudo knife data bag show configs Test-Laptop
   This will list the cobbler-root-password, which is stored in Chef Vault.  This is  the password to logon to the 3 hadoop nodes as the user "ubuntu" which is part of sudoers list.
 
 **Creating a kerberos principal**
+At this point we can start testing various components, since the cluster uses kerberos authentication we would need to create a kerberos principal for the ubuntu user.
 ````
 root@bcpc-bootstrap:/home/vagrant/chef-bcpc# kadmin.local
 Authenticating as principal root/admin@BCPC.EXAMPLE.COM with password.
