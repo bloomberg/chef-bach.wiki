@@ -150,7 +150,7 @@ hive -hiveconf mapreduce.map.memory.mb=256 -hiveconf mapreduce.reduce.memory.mb=
 
 On a worker node 
 ````
-cd /user/spark/current
+cd /usr/spark/current
 ./bin/spark-submit --class org.apache.spark.examples.SparkPi --master yarn-cluster --num-executors 3 --driver-memory 512m --executor-memory 512m --executor-cores 1 lib/spark-examples*.jar 10
 ````
 
