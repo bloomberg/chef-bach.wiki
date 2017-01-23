@@ -78,11 +78,11 @@ kadmin.local:
 For the purposes of testing, make ubuntu a superuser
 ````
 $ sudo -u hbase hbase shell
-    hbase(main):001:0> grant 'ubuntu', 'RWCA'
+    hbase(main):001:0> grant 'ubuntu', 'RWCAX'
      ..skipping standard messages..
      0 row(s) in 0.9490 seconds 
 ````
-The execute permission 'X' is necessary if users require hbase delegation tokens
+The execute permission 'X' is unnecessary if users do not require hbase delegation tokens.
 
 **Verifying the hadoop test cluster**
 
