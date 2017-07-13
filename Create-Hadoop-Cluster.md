@@ -123,6 +123,11 @@ yarn jar /usr/hdp/current/hadoop-mapreduce-client/hadoop-mapreduce-examples.jar 
 
 **Hive**
 
+- Prepare the warehouse location for the ubuntu user: 
+```
+sudo -u hdfs hdfs dfs -mkdir /user/hive/warehouse/t1
+sudo -u hdfs hdfs dfs -chown ubuntu:hdfs /user/hive/warehouse/t1
+```
 - If you plan to use **Hive**, being on bcpc-vm2 hadoop node bring up Hive shell by running `` hive ``
 - Create a table. ``create table t1 (id int, data string);``
 - Populate data
