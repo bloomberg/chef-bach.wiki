@@ -163,3 +163,27 @@ Log Contents:
 Pi is roughly 3.14482
 End of LogType:stdout
 ```
+** Smoke Tests Verification**
+The previous sections explain how to verify hadoop services are up and healthy. Chef-Bach also runs smoke tests to verify cluster health. These smoke tests are scheduled to run after every 10 minutes. To check cluster's health through smoke tests, please follow the steps below:
+
+0. Oozie server is installed on vm2 node, make sure OOZIE_URL is set if you are running these steps from other nodes, i.e. vm3 or vm1 nodes.
+```
+export OOZIE_URL=http://f-bcpc-vm2:11000/oozie
+```  
+1. Run following command to find out ``Job Id (Coordinator Id)`` for ``Oozie-Smoke-Test-Coordinator`` jobs.
+```
+oozie jobs --jobtype=coordinator
+``` 
+2. Use the ``Job Id`` from step 1 to find the workflow run.
+
+```
+oozie job -info <JobId_FROM_STEP 1>
+```
+3. Step 2 will list all the workflow runs, please copy the latest Ext ID (workflow ID). It will look like ```xxxxxxx-xxxxxxxxxxxxxx-oozie-oozie-W``` where ``x`` represents a random digit.
+
+4. Workflow ID will show us result of all workflow actions by executing following command.
+
+```
+oozie job -info <WORKFLOW_ID_FROM_STEP3>
+``` 
+To make sure, cluster is healthy, all the tests should be succeeded.
