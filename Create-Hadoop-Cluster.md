@@ -164,6 +164,7 @@ Pi is roughly 3.14482
 End of LogType:stdout
 ```
 **Smoke Tests Verification**
+
 The previous sections explain how to verify hadoop services are up and healthy. Chef-Bach also runs smoke tests to verify cluster health. These smoke tests are scheduled to run after every 10 minutes. To check cluster's health through smoke tests, please follow the steps below:
 
 0. Oozie server is installed on vm2 node, make sure OOZIE_URL is set if you are running these steps from other nodes, i.e. vm3 or vm1 nodes.
