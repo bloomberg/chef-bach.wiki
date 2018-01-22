@@ -1,3 +1,4 @@
+###  Hadoop Cluster Setup
 [Chef-bach](https://github.com/bloomberg/chef-bach) can be used to create a hadoop test cluster using virtual machines on an hypervisor host with enough resources. The resulting cluster will be a 4 node cluster with one of the nodes acting as the bootstrap node which will host a chef server.The other three nodes will be hadoop nodes. 2 out of 3 nodes will be master nodes and one node will be the worker node. The following are the steps to go about creating the test cluster. This has been tested on hypervisor hosts running Mac OS and Ubuntu.
 
 - Install `` curl `` on the hypervisor host
@@ -79,7 +80,40 @@ $ sudo -u hbase hbase shell
 ````
 The execute permission 'X' is unnecessary if users do not require hbase delegation tokens.
 
-**Verifying the hadoop test cluster**
+### Verifying the hadoop test cluster 
+Once cluster is created and setup, its health can be verified by examining the results of automated smoke tests or by running manual tests. Following sections explain the process to verify cluster using both automated and manual tests. The verification process requires a valid kerberos ticket which can be created by executing ```kinit``` statement. kinit statement would use the logged in user (ubuntu in this case) and would ask for password to complete the ticket creation process.
+```
+kinit
+```
+**Automated Cluster Health Verification (Smoke Tests)**
+
+Chef-Bach also runs smoke tests to verify cluster health. These smoke tests are scheduled to run after every 10 minutes. To check cluster's health through smoke tests, please follow the steps below:
+
+0. Oozie server is installed on vm2 node, make sure OOZIE_URL is set if you are running these steps from other nodes, i.e. vm3 or vm1 nodes.
+```
+export OOZIE_URL=http://f-bcpc-vm2:11000/oozie
+```  
+1. Run following command to find out ``Job Id (Coordinator Id)`` for ``Oozie-Smoke-Test-Coordinator`` jobs.
+```
+oozie jobs --jobtype=coordinator
+``` 
+2. Use the ``Job Id`` from step 1 to find the workflow run.
+
+```
+oozie job -info <JobId_FROM_STEP 1>
+```
+3. Step 2 will list all the workflow runs, please copy the latest Ext ID (workflow ID). It will look like ```xxxxxxx-xxxxxxxxxxxxxx-oozie-oozie-W``` where ``x`` represents a random digit.
+
+4. Workflow ID will show us result of all workflow actions by executing following command.
+
+```
+oozie job -info <WORKFLOW_ID_FROM_STEP3>
+``` 
+To make sure, cluster is healthy, all the tests should be succeeded.
+
+**Manual Cluster Health Verification**
+
+This section explains the process to verify cluster manually. Tests are performed on each Hadoop components to confirm its health.
 
 **HDFS**
 - Log on to `` bcpc-vm3 ``. You can do `` ssh ubuntu@10.0.100.13 `` using the cobbler_root password from above from the hypervisor or from the bootstrap node `` chef-bcpc `` directory issue
@@ -163,28 +197,3 @@ Log Contents:
 Pi is roughly 3.14482
 End of LogType:stdout
 ```
-**Smoke Tests Verification**
-
-The previous sections explain how to verify hadoop services are up and healthy. Chef-Bach also runs smoke tests to verify cluster health. These smoke tests are scheduled to run after every 10 minutes. To check cluster's health through smoke tests, please follow the steps below:
-
-0. Oozie server is installed on vm2 node, make sure OOZIE_URL is set if you are running these steps from other nodes, i.e. vm3 or vm1 nodes.
-```
-export OOZIE_URL=http://f-bcpc-vm2:11000/oozie
-```  
-1. Run following command to find out ``Job Id (Coordinator Id)`` for ``Oozie-Smoke-Test-Coordinator`` jobs.
-```
-oozie jobs --jobtype=coordinator
-``` 
-2. Use the ``Job Id`` from step 1 to find the workflow run.
-
-```
-oozie job -info <JobId_FROM_STEP 1>
-```
-3. Step 2 will list all the workflow runs, please copy the latest Ext ID (workflow ID). It will look like ```xxxxxxx-xxxxxxxxxxxxxx-oozie-oozie-W``` where ``x`` represents a random digit.
-
-4. Workflow ID will show us result of all workflow actions by executing following command.
-
-```
-oozie job -info <WORKFLOW_ID_FROM_STEP3>
-``` 
-To make sure, cluster is healthy, all the tests should be succeeded.
