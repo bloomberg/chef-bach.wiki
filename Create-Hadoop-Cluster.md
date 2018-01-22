@@ -80,8 +80,8 @@ $ sudo -u hbase hbase shell
 ````
 The execute permission 'X' is unnecessary if users do not require hbase delegation tokens.
 
-### Verifying the hadoop test cluster 
-Once cluster is created and setup, its health can be verified by examining the results of automated smoke tests or by running manual tests. Following sections explain the process to verify cluster using both automated and manual tests. The verification process requires a valid kerberos ticket which can be created by executing ```kinit``` statement. kinit statement would use the logged in user (ubuntu in this case) and would ask for password to complete the ticket creation process.
+### Hadoop Cluster Verification 
+Once cluster is created and setup, its health can be verified by examining the results of automated smoke tests or by running manual tests. Following sections explain the process to verify cluster using both automated and manual tests. The verification process requires a valid kerberos ticket which can be created by executing ```kinit``` statement. ```kinit``` statement would use the logged in user (```ubuntu``` in this case) and would ask for password to complete the ticket creation process.
 ```
 kinit
 ```
