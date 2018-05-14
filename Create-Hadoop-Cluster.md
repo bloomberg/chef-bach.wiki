@@ -1,10 +1,18 @@
 ###  Hadoop Cluster Setup
-[Chef-bach](https://github.com/bloomberg/chef-bach) can be used to create a hadoop test cluster using virtual machines on an hypervisor host with enough resources. The resulting cluster will be a 4 node cluster with one of the nodes acting as the bootstrap node which will host a chef server.The other three nodes will be hadoop nodes. 2 out of 3 nodes will be master nodes and one node will be the worker node. The following are the steps to go about creating the test cluster. This has been tested on hypervisor hosts running Mac OS and Ubuntu.
+[Chef-bach](https://github.com/bloomberg/chef-bach) can be used to create a Hadoop test cluster using VirtualBox virtual machines on a hypervisor host with enough resources.  
+
+The virtual cluster created by chef-bach consists of four nodes. One of the nodes acts as the bootstrap node and hosts a chef server. The other three nodes act as Hadoop nodes. Two of the three Hadoop nodes are master nodes, and the last node is a worker node.  
+
+Steps to create the test cluster are detailed below. This process has been tested on hypervisor hosts running Mac OS and Ubuntu.
+
+### Pre-Installation
 
 - Install `` curl `` on the hypervisor host
-- Install `` virtualbox `` on the hypervisor host (get the latest from VirtualBox.ORG)
-  - Likely, this will need make, gcc too
-- Install `` vagrant `` on the hypervisor host (get the latest from VagrantUp.COM)
+- Install `` virtualbox `` on the hypervisor host (virtualbox.org)
+  - This will likely require make, gcc too
+  - ``sudo apt-get install virtualbox virtualbox-dkms``
+- Install `` vagrant `` on the hypervisor host (vagrantup.com)
+  - ``sudo apt-get install vagrant``
 - Delete the default `` DHCP server `` inbuilt in `` virtualbox ``.
 ```
 $ vboxmanage list dhcpservers
@@ -17,20 +25,29 @@ Enabled:        Yes
 
 $ vboxmanage dhcpserver remove --netname HostInterfaceNetworking-vboxnet0
 
-Note: Run the above two commands with sudo too in case the current user does not have access to view/edit the dhcpservers
+# Run the above two commands with sudo too in case the current user does not have access to view/edit the dhcpservers
 ```
+
 - Run `` sudo pkill -f VBox `` on the hypervisor host
 - Clone chef-bach repository onto the hypervisor host
   `` git clone https://github.com/bloomberg/chef-bach.git ``
 - rename `` chef-bach `` to `` chef-bcpc `` directory on the hypervisor host
 - cd to `` chef-bcpc `` directory on the hypervisor host
+
+- _Note: The vagrant release MUST support your current version of VirtualBox. You may need to downgrade VirtualBox to an earlier version if an older version of vagrant is used. For more information, check the [vagrant release notes](https://github.com/hashicorp/vagrant/blob/master/CHANGELOG.md)._
+
+### Installation
 - Run the auto installation script under the test directory
   `` ./tests/automated_install.sh ``
-- This will download all the required software, creates the four node cluster and installs all the HDP hadoop components. As you can imagine this takes some time. Depending on the size of the hypervisor host, network bandwidth etc it can take 2 to 3 hrs to complete.
-- Once the automated_install.sh is complete logon to the bootstrap node. You need to be in the chef-bcpc directory on the hypervisor
-  `` vagrant ssh ``
-- Once logged onto the bootstrap node, cd to `` chef-bcpc `` directory
-- Then run the following set of commands twice in sequence
+- This will download all the required software, create the four node cluster, and install all the HDP (Hortonworks Data Platform) Hadoop components. As you can imagine, this takes some time. Depending on the size of the hypervisor host, network bandwidth, etc., it can take around **2 to 4 hours** to complete.
+- TODO: Mention BCPC environment variables that can decrease installation time.
+
+### Post-Installation
+
+- Once the automated_install.sh is complete, login to the bootstrap node. `` vagrant ssh ``
+  You need to be in the chef-bcpc directory on the hypervisor.
+- Once logged into the bootstrap node, cd to `` chef-bcpc `` directory
+- Run the following set of commands twice in sequence
 ```
 
 ./cluster-assign-roles.sh Test-Laptop hadoop bcpc-vm1 
