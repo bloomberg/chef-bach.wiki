@@ -34,7 +34,7 @@ $ vboxmanage dhcpserver remove --netname HostInterfaceNetworking-vboxnet0
 - rename `` chef-bach `` to `` chef-bcpc `` directory on the hypervisor host
 - cd to `` chef-bcpc `` directory on the hypervisor host
 
-- _Note: The vagrant release MUST support your current version of VirtualBox. You may need to downgrade VirtualBox to an earlier version if an older version of vagrant is used. For more information, check the [vagrant release notes](https://github.com/hashicorp/vagrant/blob/master/CHANGELOG.md)._
+- _Note: The vagrant release MUST support your current version of VirtualBox. You may need to downgrade VirtualBox to an earlier version if an older version of vagrant is used. For more information, check the [vagrant release notes](https://github.com/hashicorp/vagrant/blob/master/CHANGELOG.md). You can download the latest version of vagrant [here](https://www.vagrantup.com/downloads.html)._
 
 ### Installation
 - Run the auto installation script under the test directory
