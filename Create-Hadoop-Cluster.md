@@ -10,7 +10,7 @@ Steps to create the test cluster are detailed below. This process has been teste
 - Install `` curl `` on the hypervisor host
 - Install `` virtualbox `` on the hypervisor host (virtualbox.org)
   - This will likely require make, gcc too
-  - ``sudo apt-get install virtualbox virtualbox-dkms``
+  - ``sudo apt-get install virtualbox``
 - Install `` vagrant `` on the hypervisor host (vagrantup.com)
   - ``sudo apt-get install vagrant``
 - Delete the default `` DHCP server `` inbuilt in `` virtualbox ``.
