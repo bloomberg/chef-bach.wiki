@@ -44,7 +44,7 @@ _Note: The vagrant release MUST support your current version of VirtualBox. You 
 
 ## Post-Installation
 
-- Once the automated_install.sh script is complete, login to the bootstrap node with `vagrant ssh`.  
+- Once the installation is complete, login to the bootstrap node with: `vagrant ssh`  
   **You need to be in the `chef-bcpc` directory on the hypervisor.**
 - cd to the `chef-bcpc` directory and run the following set of commands twice in sequence:
 ```
