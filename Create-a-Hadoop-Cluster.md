@@ -1,19 +1,20 @@
-###  Hadoop Cluster Setup
+##  Hadoop Cluster Setup
 [Chef-bach](https://github.com/bloomberg/chef-bach) can be used to create a Hadoop test cluster using VirtualBox virtual machines on a hypervisor host with enough resources.  
 
-The virtual cluster created by chef-bach consists of four nodes. One of the nodes acts as the bootstrap node and hosts a chef server. The other three nodes act as Hadoop nodes. Two of the three Hadoop nodes are master nodes, and the last node is a worker node.  
+The virtual cluster created by chef-bach consists of five nodes. One of the nodes acts as the bootstrap node and hosts a chef server. The other four nodes act as Hadoop nodes. Three of the four Hadoop nodes are master nodes, and the last node is a worker node.  
 
 Steps to create the test cluster are detailed below. This process has been tested on hypervisor hosts running Mac OS and Ubuntu.
 
-### Pre-Installation
+## Pre-Installation
 
-- Install `` curl `` on the hypervisor host
-- Install `` virtualbox `` on the hypervisor host (virtualbox.org)
-  - This will likely require make, gcc too
-  - ``sudo apt-get install virtualbox``
-- Install `` vagrant `` on the hypervisor host (vagrantup.com)
-  - ``sudo apt-get install vagrant``
-- Delete the default `` DHCP server `` inbuilt in `` virtualbox ``.
+- Install `curl` on the hypervisor host.
+- Install `virtualbox` on the hypervisor host (virtualbox.org).
+  - This will likely require `make` and `gcc` to already be installed.
+  - `sudo apt-get install virtualbox`
+- Install `vagrant` on the hypervisor host (vagrantup.com).
+  - `sudo apt-get install vagrant`
+  - It's recommended you manually install the latest version of vagrant from vagrantup.com. See the note below.
+- Delete the default `DHCP server` inbuilt in `virtualbox`.
 ```
 $ vboxmanage list dhcpservers
 NetworkName:    HostInterfaceNetworking-vboxnet0
@@ -28,53 +29,52 @@ $ vboxmanage dhcpserver remove --netname HostInterfaceNetworking-vboxnet0
 # Run the above two commands with sudo too in case the current user does not have access to view/edit the dhcpservers
 ```
 
-- Run `` sudo pkill -f VBox `` on the hypervisor host
-- Clone chef-bach repository onto the hypervisor host
-  `` git clone https://github.com/bloomberg/chef-bach.git ``
-- rename `` chef-bach `` to `` chef-bcpc `` directory on the hypervisor host
-- cd to `` chef-bcpc `` directory on the hypervisor host
+- Run `sudo pkill -f VBox` on the hypervisor host.
+- Clone chef-bach repository onto the hypervisor host.  
+  `git clone https://github.com/bloomberg/chef-bach.git`
+- rename `chef-bach` to `chef-bcpc` directory on the hypervisor host.
+- cd to `chef-bcpc` directory on the hypervisor host.
 
-- _Note: The vagrant release MUST support your current version of VirtualBox. You may need to downgrade VirtualBox to an earlier version if an older version of vagrant is used. For more information, check the [vagrant release notes](https://github.com/hashicorp/vagrant/blob/master/CHANGELOG.md). You can download the latest version of vagrant [here](https://www.vagrantup.com/downloads.html)._
+_Note: The vagrant release MUST support your current version of VirtualBox. You may need to downgrade VirtualBox to an earlier version if an older version of vagrant is used. For more information, check the [vagrant release notes](https://github.com/hashicorp/vagrant/blob/master/CHANGELOG.md). You can download the latest version of vagrant [here](https://www.vagrantup.com/downloads.html)._
 
-### Installation
-- Run the auto installation script under the test directory
-  `` ./tests/automated_install.sh ``
-- This will download all the required software, create the four node cluster, and install all the HDP (Hortonworks Data Platform) Hadoop components. As you can imagine, this takes some time. Depending on the size of the hypervisor host, network bandwidth, etc., it can take around **2 to 4 hours** to complete.
-- TODO: Mention BCPC environment variables that can decrease installation time.
+## Installation
+- Run the installation script under the test directory.  
+  `./tests/automated_install.sh`
+- This will download all the required software, create the five node cluster, and install all the HDP (Hortonworks Data Platform) Hadoop components. As you can imagine, this takes some time. Depending on the size of the hypervisor host, network bandwidth, etc., it can take around **2 to 4 hours** to complete.
 
-### Post-Installation
+## Post-Installation
 
-- Once the automated_install.sh is complete, login to the bootstrap node. `` vagrant ssh ``
-  You need to be in the chef-bcpc directory on the hypervisor.
-- Once logged into the bootstrap node, cd to `` chef-bcpc `` directory
-- Run the following set of commands twice in sequence
+- Once the automated_install.sh script is complete, login to the bootstrap node with `vagrant ssh`.  
+  **You need to be in the `chef-bcpc` directory on the hypervisor.**
+- cd to the `chef-bcpc` directory and run the following set of commands twice in sequence:
 ```
-
-./cluster-assign-roles.sh Test-Laptop hadoop bcpc-vm1 
-./cluster-assign-roles.sh Test-Laptop hadoop bcpc-vm2 
-./cluster-assign-roles.sh Test-Laptop hadoop bcpc-vm3 
-
+for vm in bcpc-vm{1..4}; do
+  ./cluster-assign-roles.sh Test-Laptop hadoop $vm;
+done
 ```
-- This completes the creation of the three hadoop nodes
-  `` bcpc-vm1 `` is a master node which hosts HDFS Namenode, HBase master, MySql server and the ip is 10.0.100.11
-  `` bcpc-vm2 `` is a master node which hosts YARN resource manager and Hive/Hcatalog, MySql Server and the ip is 10.0.100.12
-  `` bcpc-vm3 `` is the worker node which hosts HDFS Datanode, HBase region server, YARN node manager and the ip is 10.0.100.13
-- System stats from the nodes and JMX stats from the various hadoop components are available through graphite. The URL to access is
-  `` https://10.0.100.5:8888 ``
-- Monitoring of hadoop components are done through Zabbix and it can be accessed through the URL
-  `` https://10.0.100.5:7777 ``
-- Passwords for various components including the password to login to the hadoop nodes can be retrieved by logging on to the bootstrap node and issuing the follwing command
-  From `` chef-bcpc `` directory in hypervisor
+- This completes the creation of the four Hadoop nodes.  
+  `bcpc-vm1` (10.0.100.11) is a master node which hosts an HDFS Namenode, HBase HMaster, and MySQL server.  
+  `bcpc-vm2` (10.0.100.12) is a master node which hosts a YARN Resource Manager, Hive HCatalog, and MySQL Server.  
+  `bcpc-vm3` (10.0.100.13) is a master node which hosts an AmbariServer.  
+  `bcpc-vm4` (10.0.100.14) is a worker node which hosts an HDFS Datanode, HBase RegionServer, and YARN NodeManager.  
+
+- Passwords for various components, including those to login to the Hadoop nodes, can be retrieved with the following commands.  
+All of these commands MUST be run from the `chef-bcpc` directory on the bootstrap host (vagrant@bcpc-bootstrap:~/chef-bcpc$)
 ``` 
-vagrant ssh
-cd chef-bcpc
-sudo knife data bag show configs Test-Laptop 
-```
-  This will list the user-id and password of all the components that are unencrypted.
-``` sudo knife vault show os cobbler "root-password" --mode client ```
-  This will list the cobbler-root-password, which is stored in Chef Vault.  This is  the password to logon to the 3 hadoop nodes as the user "ubuntu" which is part of sudoers list.
+# SSH keys for various role accounts
+sudo knife data bag show configs Test-Laptop  
 
-**Creating a kerberos principal**
+# The cobbler-root-password is also stored in Chef Vault
+# Use this password to login to the four Hadoop noes as the "ubuntu" user
+# ubuntu is also part of the sudoers list
+sudo knife vault show os cobbler "root-password" --mode client
+```
+
+### Telemetry
+- Graphite (https://10.0.100.5:8888) collects various system and JMX stats from the various nodes and Hadoop components.  
+- Zabbix (https://10.0.100.5:7777) manages the metrics monitoring and alarming.  
+
+### Creating a kerberos principal
 At this point we can start testing various components, since the cluster uses kerberos authentication we would need to create a kerberos principal for the ubuntu user.
 ````
 root@bcpc-bootstrap:/home/vagrant/chef-bcpc# kadmin.local
@@ -97,7 +97,7 @@ $ sudo -u hbase hbase shell
 ````
 The execute permission 'X' is unnecessary if users do not require hbase delegation tokens.
 
-### Hadoop Cluster Verification 
+## Hadoop Cluster Verification 
 Once cluster is created and setup, its health can be verified by examining the results of automated smoke tests or by running manual tests. Following sections explain the process to verify cluster using both automated and manual tests. The verification process requires a valid kerberos ticket which can be created by executing ```kinit``` statement. ```kinit``` statement would use the logged in user (```ubuntu``` in this case) and would ask for password to complete the ticket creation process.
 ```
 kinit
