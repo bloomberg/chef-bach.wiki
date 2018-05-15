@@ -87,7 +87,7 @@ Principal "ubuntu@BCPC.EXAMPLE.COM" created.
 kadmin.local:
 ````
 
-**Giving ubuntu user hbase privileges**
+### Grant the ubuntu user HBase privileges
 For the purposes of testing, make ubuntu a superuser
 ````
 $ sudo -u hbase hbase shell
